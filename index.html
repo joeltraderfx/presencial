@@ -40,30 +40,23 @@
   .wrap{max-width:480px;margin:0 auto;background:var(--navy-800);min-height:100vh;min-height:100dvh;overflow:hidden;box-shadow:0 0 80px rgba(0,0,0,.5)}
   h1,h2,h3{font-family:var(--display);line-height:1.08;letter-spacing:-.02em}
 
-  /* HERO */
-  .hero{position:relative;aspect-ratio:4/5.4;background:var(--navy-900)}
-  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
-  .hero::after{content:"";position:absolute;inset:0;background:
-      linear-gradient(to bottom,rgba(7,15,38,.55) 0%,rgba(7,15,38,0) 22%,rgba(11,23,54,.35) 55%,var(--navy-800) 100%)}
-  .brand{position:absolute;top:max(18px,env(safe-area-inset-top));left:20px;right:20px;z-index:2;
-    font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
-  .brand i{display:block;width:26px;height:26px;border:2px solid var(--gold);border-radius:6px;position:relative;flex:none}
-  .brand i::before,.brand i::after{content:"";position:absolute;bottom:4px;width:3px;background:var(--gold);border-radius:1px}
-  .brand i::before{left:5px;height:8px}
-  .brand i::after{right:5px;height:13px}
-  .hero-copy{position:absolute;left:20px;right:20px;bottom:6px;z-index:2}
-  .hero-copy .tag{display:inline-block;background:var(--gold);color:var(--navy-900);font-weight:600;font-size:13px;
-    padding:5px 11px;border-radius:999px;margin-bottom:14px}
-  .hero-copy h1{font-size:clamp(40px,12.5vw,58px);font-weight:800}
-  .hero-copy p{margin-top:12px;color:var(--mist);font-size:18px}
+  /* TOPO */
+  .top{padding:max(16px,env(safe-area-inset-top)) 20px 14px;background:linear-gradient(180deg,var(--navy-900),var(--navy-800))}
+  .brand{font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.02em;display:flex;align-items:center;gap:9px;margin-bottom:14px}
+  .brand i{display:block;width:22px;height:22px;border:2px solid var(--gold);border-radius:5px;position:relative;flex:none}
+  .brand i::before,.brand i::after{content:"";position:absolute;bottom:3px;width:3px;background:var(--gold);border-radius:1px}
+  .brand i::before{left:4px;height:7px}
+  .brand i::after{right:4px;height:11px}
+  .top .tag{display:inline-block;background:var(--gold);color:var(--navy-900);font-weight:600;font-size:12px;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+  .top h1{font-size:clamp(32px,10vw,44px);font-weight:800}
+  .top p{margin-top:6px;color:var(--mist);font-size:16px}
 
-  section{padding:36px 20px}
+section{padding:36px 20px}
 
   /* VSL */
-  .vsl{padding-top:22px}
-  .vsl h2{font-size:26px;font-weight:700;margin-bottom:6px}
-  .vsl .sub{color:var(--mist);font-size:16px;margin-bottom:16px}
-  .player{position:relative;aspect-ratio:9/16;width:min(100%,calc(82vh * 9 / 16));margin:0 auto;background:#000;border-radius:14px;overflow:hidden;
+  .vsl{padding-top:4px}
+  
+  .player{position:relative;aspect-ratio:9/16;width:min(100%,calc(66vh * 9 / 16));margin:0 auto;background:#000;border-radius:14px;overflow:hidden;
     outline:1px solid rgba(255,255,255,.12)}
   .player iframe,.player #yt{position:absolute;inset:0;width:100%;height:100%;border:0}
   .meter{margin-top:14px}
@@ -106,6 +99,8 @@
 
   .about h2{font-size:26px;font-weight:700;margin-bottom:12px}
   .about p{color:#d5dbec}
+  .portrait{margin:0 0 18px;border-radius:14px;overflow:hidden;outline:1px solid rgba(255,255,255,.12)}
+  .portrait img{display:block;width:100%;height:auto}
 
   .final{text-align:center;padding-bottom:48px}
   .final h2{font-size:30px;font-weight:800;margin-bottom:18px}
@@ -125,20 +120,14 @@
 <body>
 <div class="wrap" id="page">
 
-  <header class="hero">
-    <img src="joel.jpg" alt="Joel Alves apresentando análise de mercado diante de um gráfico" width="1024" height="1536" fetchpriority="high">
+  <header class="top">
     <div class="brand"><i aria-hidden="true"></i>NASDAQ TRADERS ACADEMY</div>
-    <div class="hero-copy">
-      <span class="tag">Experiência Presencial</span>
-      <h1>12 anos em 01 hora</h1>
-      <p>Vou mostrar como eu opero.</p>
-    </div>
+    <span class="tag">Experiência Presencial</span>
+    <h1>12 anos em 01 hora</h1>
+    <p>Vou mostrar como eu opero.</p>
   </header>
 
   <section class="vsl" id="vsl">
-    <h2>Assista ao vídeo</h2>
-    <p class="sub">Entenda como funciona a experiência antes de reservar sua vaga.</p>
-
     <div class="player"><div id="yt"></div></div>
 
     <div class="meter" id="meter" aria-live="polite">
@@ -185,6 +174,7 @@
 
   <section class="about">
     <h2>Sobre o Joel Trader</h2>
+    <figure class="portrait"><img src="joel.jpg" alt="Joel Alves apresentando análise de mercado diante de um gráfico" width="1024" height="1536" loading="lazy"></figure>
     <p>12 anos de experiência reunidos em uma oportunidade de acompanhamento prático.</p>
   </section>
 
