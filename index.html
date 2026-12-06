@@ -68,7 +68,7 @@ section{padding:36px 20px}
   .cta-box{max-height:0;opacity:0;overflow:hidden;visibility:hidden;
     transition:max-height .7s ease,opacity .6s ease,margin .6s ease;margin-top:0}
   .cta-box.show{max-height:260px;opacity:1;visibility:visible;margin-top:18px}
-  .btn{display:block;width:100%;text-align:center;text-decoration:none;
+  .btn{display:block;width:100%;border:0;cursor:pointer;text-align:center;text-decoration:none;
     background:linear-gradient(180deg,var(--gold) 0%,var(--gold-deep) 100%);
     color:var(--navy-900);font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:-.01em;
     padding:18px 20px;border-radius:14px;box-shadow:0 10px 28px rgba(226,184,77,.28);
@@ -112,6 +112,36 @@ section{padding:36px 20px}
   footer strong{font-family:var(--display);font-size:17px;display:block}
   footer span{color:var(--mist);font-size:15px}
 
+
+  /* QUIZ */
+  .quiz[hidden]{display:none}
+  .quiz{position:fixed;inset:0;z-index:100;background:var(--navy-900);overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .quiz-in{max-width:480px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;background:var(--navy-800);
+    padding:max(16px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom))}
+  .q-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .q-back,.q-close{background:none;border:0;color:var(--mist);font:600 15px var(--body);padding:10px 4px;cursor:pointer;min-height:44px}
+  .q-back[disabled]{visibility:hidden}
+  .q-step{flex:1;text-align:center;color:var(--mist);font-size:14px}
+  .q-bar{height:4px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden;margin-bottom:28px}
+  .q-bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:4px;transition:width .35s ease}
+  .q-title{font-family:var(--display);font-weight:800;font-size:27px;line-height:1.12;letter-spacing:-.02em;margin-bottom:22px}
+  .q-opts{display:grid;gap:11px}
+  .opt{width:100%;text-align:left;background:var(--navy-700);color:var(--paper);border:1.5px solid rgba(255,255,255,.12);
+    border-radius:14px;padding:16px 18px;font:500 17px/1.35 var(--body);cursor:pointer;min-height:58px;
+    -webkit-tap-highlight-color:transparent;transition:border-color .15s,background .15s}
+  .opt:active{background:var(--navy-500)}
+  .opt.sel{border-color:var(--gold);background:rgba(226,184,77,.14)}
+  .opt:focus-visible,.q-back:focus-visible,.q-close:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .opt b{display:block;font-family:var(--display);font-size:24px;font-weight:800;color:var(--gold);letter-spacing:-.01em}
+  .opt small{display:block;color:var(--mist);font-size:14.5px;margin-top:2px}
+  .res .tagline{display:inline-block;background:var(--gold);color:var(--navy-900);font-weight:700;font-size:13px;padding:4px 11px;border-radius:999px;margin-bottom:14px}
+  .res h2{font-size:30px;font-weight:800;margin-bottom:14px}
+  .res p{color:#d5dbec;margin-bottom:14px}
+  .res .why{border-left:3px solid var(--candle);padding-left:14px;color:#e6eaf6;font-size:16px}
+  .res .btn{margin-top:22px}
+  .btn-price{display:block;font-family:var(--body);font-weight:600;font-size:16px;margin-top:4px;opacity:.85}
+  .res .again{display:block;margin:18px auto 0;background:none;border:0;color:var(--mist);font:500 15px var(--body);text-decoration:underline;cursor:pointer;padding:10px}
+
   @media (prefers-reduced-motion:reduce){
     *{transition:none!important;scroll-behavior:auto!important}
   }
@@ -136,8 +166,8 @@ section{padding:36px 20px}
     </div>
 
     <div class="cta-box" id="ctaTop" aria-hidden="true">
-      <a class="btn" href="https://payfast.greenn.com.br/210528/offer/jNJW2o" target="_blank" rel="noopener" tabindex="-1">Reservar minha vaga</a>
-      <p class="cta-note">Você será levado para o ambiente seguro de pagamento.</p>
+      <button type="button" class="btn" data-open-quiz tabindex="-1">Quero reservar minha vaga</button>
+      <p class="cta-note">Responda algumas perguntas rápidas e eu te indico o melhor caminho.</p>
     </div>
   </section>
 
@@ -184,7 +214,7 @@ section{padding:36px 20px}
     <div class="code">JOEL TRADER</div>
 
     <div class="cta-box" id="ctaBottom" aria-hidden="true">
-      <a class="btn" href="https://payfast.greenn.com.br/210528/offer/jNJW2o" target="_blank" rel="noopener" tabindex="-1">Reservar minha vaga</a>
+      <button type="button" class="btn" data-open-quiz tabindex="-1">Quero reservar minha vaga</button>
     </div>
   </section>
 
@@ -193,6 +223,163 @@ section{padding:36px 20px}
     <span>Menos achismo, mais método.</span>
   </footer>
 </div>
+
+
+<div class="quiz" id="quiz" role="dialog" aria-modal="true" aria-label="Perguntas para encontrar o melhor caminho" hidden>
+  <div class="quiz-in">
+    <div class="q-top">
+      <button type="button" class="q-back" id="qBack">&larr; Voltar</button>
+      <span class="q-step" id="qStep"></span>
+      <button type="button" class="q-close" id="qClose" aria-label="Fechar">Fechar</button>
+    </div>
+    <div class="q-bar"><i id="qBar"></i></div>
+    <div id="qBody"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  /* ====== CONFIGURAÇÃO (edite aqui) ====== */
+  var LINKS = {
+    premium: 'https://payfast.greenn.com.br/y93kfcn',   // presencial completo ao vivo + indicador
+    online:  'https://payfast.greenn.com.br/c5r7vnk',   // treinamento online
+    live:    'https://payfast.greenn.com.br/nhevue4'    // ver como eu opero ao vivo
+  };
+  var PRICE_PREMIUM = 'R$ 25.000';
+  var PRICE_ONLINE  = 'R$ 7.990';
+  var PRICE_LIVE    = 'R$ 599';
+  /* ======================================= */
+
+  var Q = [
+    {id:'exp', q:'Há quanto tempo você opera no mercado financeiro?',
+      o:['Ainda não opero','Menos de 1 ano','De 1 a 3 anos','Mais de 3 anos']},
+    {id:'lost', q:'Você já perdeu dinheiro no mercado?', o:['Sim','Não']},
+    {id:'lostAmt', q:'Quanto você perdeu, aproximadamente?', show:function(a){return a.lost==='Sim';},
+      o:['Até R$ 1.000','De R$ 1.000 a R$ 10.000','De R$ 10.000 a R$ 50.000','Mais de R$ 50.000']},
+    {id:'third', q:'Você já colocou dinheiro na mão de terceiros para operar por você?', o:['Sim','Não']},
+    {id:'thirdRes', q:'E qual foi o resultado?', show:function(a){return a.third==='Sim';},
+      o:['Perdi dinheiro','Empatei','Ganhei dinheiro','Ainda está em andamento']},
+    {id:'now', q:'Hoje, como está o seu resultado no mercado?',
+      o:['Estou perdendo','Estou no zero a zero','Estou ganhando','Ainda não opero']},
+    {id:'course', q:'Você já fez algum curso ou mentoria de trading?',
+      o:['Nunca fiz','Já fiz curso','Já fiz mentoria','Já fiz curso e mentoria']},
+    {id:'courseRes', q:'E o que aconteceu depois?', show:function(a){return a.course!=='Nunca fiz';},
+      o:['Não vi resultado','Aprendi, mas não consigo aplicar','Melhorei, mas quero evoluir','Deu resultado']},
+    {id:'goal', q:'Qual é o seu principal objetivo hoje?',
+      o:['Parar de perder dinheiro','Aprender um método do zero','Ter consistência nas operações','Viver do trade']},
+    {id:'time', q:'Quanto tempo por dia você consegue dedicar ao mercado?',
+      o:['Menos de 1 hora','De 1 a 3 horas','Mais de 3 horas']},
+    {id:'idea', q:'O que você acha de passar 01 hora com o criador da metodologia e vê-lo operando ao vivo?',
+      o:['Muito interessante, é o que eu procuro','Interessante','Tenho dúvidas']},
+    {id:'want', q:'Você quer ter essa experiência?',
+      o:['Sim, quero muito','Sim, mas preciso entender melhor','Estou só curioso']},
+    {id:'invest', q:'Quanto você está disposto a investir para estar com o criador?',
+      o:[{v:'premium',t:PRICE_PREMIUM,s:'Treinamento presencial completo ao vivo + indicador'},
+         {v:'online', t:PRICE_ONLINE, s:'Treinamento online'},
+         {v:'live',   t:PRICE_LIVE,   s:'Estar ao vivo e ver como eu opero'}]},
+    {id:'travel', q:'Você tem disponibilidade para participar presencialmente?', show:function(a){return a.invest==='premium';},
+      o:['Sim, tenho disponibilidade','Talvez, depende da data','Não consigo ir presencialmente']}
+  ];
+
+  var quiz = document.getElementById('quiz');
+  var body = document.getElementById('qBody');
+  var bar  = document.getElementById('qBar');
+  var step = document.getElementById('qStep');
+  var back = document.getElementById('qBack');
+  var ans = {}, idx = 0, lastFocus = null;
+
+  function visible(){ return Q.filter(function(q){ return !q.show || q.show(ans); }); }
+
+  function render(){
+    var list = visible();
+    if (idx >= list.length) return result();
+    var q = list[idx];
+    step.textContent = 'Pergunta ' + (idx+1) + ' de ' + list.length;
+    bar.style.width = (idx/list.length*100) + '%';
+    back.disabled = idx === 0;
+    body.innerHTML = '';
+    var h = document.createElement('h2'); h.className='q-title'; h.textContent = q.q; h.tabIndex = -1;
+    var box = document.createElement('div'); box.className='q-opts';
+    q.o.forEach(function(o){
+      var val = typeof o === 'string' ? o : o.v;
+      var b = document.createElement('button'); b.type='button'; b.className='opt';
+      if (typeof o === 'string') b.textContent = o;
+      else { var t=document.createElement('b'); t.textContent=o.t; var sm=document.createElement('small'); sm.textContent=o.s; b.appendChild(t); b.appendChild(sm); }
+      if (ans[q.id] === val) b.classList.add('sel');
+      b.addEventListener('click', function(){
+        ans[q.id] = val;
+        b.classList.add('sel');
+        // se mudou uma resposta que altera as perguntas seguintes, limpa as que ficaram ocultas
+        setTimeout(function(){ idx++; render(); }, 180);
+      });
+      box.appendChild(b);
+    });
+    body.appendChild(h); body.appendChild(box);
+    quiz.scrollTop = 0; h.focus({preventScroll:true});
+  }
+
+  function route(a){
+    var commit  = a.time !== 'Menos de 1 hora';
+    var curious = a.want === 'Estou só curioso';
+    var ready   = commit && !curious;
+    var level = 'live', reason = '';
+    if (a.invest === 'premium') {
+      if (ready && a.travel !== 'Não consigo ir presencialmente') level = 'premium';
+      else if (ready) { level = 'online'; reason = 'Como você não consegue participar presencialmente, o treinamento online é o caminho certo para você.'; }
+      else { level = 'live'; reason = 'Para o seu momento, o melhor primeiro passo é ver como eu opero ao vivo, sem compromisso maior.'; }
+    } else if (a.invest === 'online') {
+      if (ready) level = 'online';
+      else { level = 'live'; reason = 'Para o seu momento, o melhor primeiro passo é ver como eu opero ao vivo, antes de entrar em um treinamento.'; }
+    }
+    return {level: level, reason: reason};
+  }
+
+  var COPY = {
+    premium:{tag:'Perfil indicado', title:'Treinamento presencial completo',
+      text:'Você demonstrou comprometimento e quer estar perto do criador da metodologia. O treinamento presencial completo, ao vivo e com o indicador, é o caminho certo para você.',
+      price:PRICE_PREMIUM, cta:'Garantir meu treinamento presencial'},
+    online:{tag:'Perfil indicado', title:'Treinamento online',
+      text:'Pelo seu perfil e pelo tempo que você tem para se dedicar, o treinamento online é o caminho certo para evoluir com método.',
+      price:PRICE_ONLINE, cta:'Garantir meu treinamento online'},
+    live:{tag:'Perfil indicado', title:'Experiência ao vivo: veja como eu opero',
+      text:'O melhor passo agora é passar 01 hora comigo e ver como eu opero ao vivo, entendendo a metodologia na prática.',
+      price:PRICE_LIVE, cta:'Reservar minha vaga na experiência'}
+  };
+
+  function result(){
+    var r = route(ans), c = COPY[r.level];
+    step.textContent = 'Resultado'; bar.style.width = '100%'; back.disabled = true;
+    body.innerHTML = '';
+    var w = document.createElement('div'); w.className = 'res';
+    var tag = document.createElement('span'); tag.className='tagline'; tag.textContent = c.tag;
+    var h = document.createElement('h2'); h.textContent = c.title; h.tabIndex = -1;
+    var p = document.createElement('p'); p.textContent = c.text;
+    w.appendChild(tag); w.appendChild(h); w.appendChild(p);
+    if (r.reason) { var why = document.createElement('p'); why.className='why'; why.textContent = r.reason; w.appendChild(why); }
+    var a = document.createElement('a'); a.className='btn'; a.href = LINKS[r.level]; a.target='_blank'; a.rel='noopener';
+    a.textContent = c.cta; var pr = document.createElement('small'); pr.className = 'btn-price'; pr.textContent = c.price; a.appendChild(pr);
+    var again = document.createElement('button'); again.type='button'; again.className='again'; again.textContent='Refazer as perguntas';
+    again.addEventListener('click', function(){ ans = {}; idx = 0; render(); });
+    w.appendChild(a); w.appendChild(again); body.appendChild(w);
+    quiz.scrollTop = 0; h.focus({preventScroll:true});
+  }
+
+  function open(){
+    lastFocus = document.activeElement;
+    quiz.hidden = false; document.body.style.overflow = 'hidden';
+    ans = {}; idx = 0; render();
+  }
+  function close(){
+    quiz.hidden = true; document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  back.addEventListener('click', function(){ if (idx > 0) { idx--; render(); } });
+  document.getElementById('qClose').addEventListener('click', close);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !quiz.hidden) close(); });
+  document.querySelectorAll('[data-open-quiz]').forEach(function(b){ b.addEventListener('click', open); });
+})();
+</script>
 
 <script>
 (function () {
@@ -220,7 +407,7 @@ section{padding:36px 20px}
     boxes.forEach(function(b){
       b.classList.add('show');
       b.removeAttribute('aria-hidden');
-      var a = b.querySelector('a'); if (a) a.removeAttribute('tabindex');
+      var a = b.querySelector('a,button'); if (a) a.removeAttribute('tabindex');
     });
   }
 
