@@ -154,6 +154,7 @@ section{padding:36px 20px}
 <script>
 /* ====== CONFIGURAÇÃO DE RASTREIO (preencha) ====== */
 window.NTA = {
+  W3F_KEY: '',    // chave do Web3Forms (leads por e-mail)
   PIXEL_ID: '',     // ID do Pixel da Meta (ex.: '123456789012345')
   WEBHOOK_URL: 'https://script.google.com/macros/s/AKfycbygR6Ng3EGhaaWjVAfSJ9VZo5qplUd120K0OIpN_CHOHDbJk-KQUvBXu-y2_t8ynNV7sA/exec'   // URL do Google Apps Script/Make/Zapier que recebe os leads
 };
@@ -400,6 +401,7 @@ if (n.length < 2) { err.textContent = 'Digite seu nome.'; return; }
 if (p.length < 10 || p.length > 11) { err.textContent = 'Digite o WhatsApp com DDD, por exemplo (11) 90000-0000.'; return; }
 var lead = {name:n, phone:'55'+p, answers:ans, route:route(ans).level, page:location.href, ts:new Date().toISOString()};
 try { if (window.NTA && NTA.WEBHOOK_URL) fetch(NTA.WEBHOOK_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain'}, body:JSON.stringify(lead), keepalive:true}); } catch(e){}
+try { if (window.NTA && NTA.W3F_KEY) fetch('https://api.web3forms.com/submit', {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify({access_key:NTA.W3F_KEY, subject:'Novo lead: '+lead.name+' ('+lead.route+')', from_name:'Página Presencial', name:lead.name, whatsapp:lead.phone, rota:lead.route, respostas:JSON.stringify(lead.answers), pagina:lead.page}), keepalive:true}); } catch(e){}
 nta_track('Lead',{content_name:lead.route});
 result();
 });
